@@ -108,7 +108,8 @@ design/<slug>/
 
 ## What it needs (and what happens without it)
 
-Check once at the start of a page and say in one line what's missing. Never block on an optional piece.
+Check once at the start of a page and say in one line what's missing. Never block on an optional piece. For missing
+skills, offer to install them (next section).
 
 | Piece | Used for | Without it |
 |---|---|---|
@@ -118,7 +119,7 @@ Check once at the start of a page and say in one line what's missing. Never bloc
 | Codex CLI (`codex`), signed in | GPT writes the PRD | Claude writes it (prd-prompt.md fallback) |
 | Claude in Chrome, or Playwright MCP | Sourcing references, screenshotting links | Ask the user for screenshots instead |
 | Node 18+ | The shortlist page | List the candidates in chat with their files |
-| Skills `design-taste-frontend`, `frontend-design`, `emil-design-eng`, `gsap-core` | Taste rules, polish, motion | Apply the same intent from your own judgement, and mention `npx skills add` for the missing ones once |
+| Skills `design-taste-frontend`, `frontend-design`, `emil-design-eng`, `gsap-core` | Taste rules, polish, motion | Apply the same intent from your own judgement |
 | Skill `ui-ux-pro-max` | Palette, font pairing and UX rules before drawing | Choose them from the picks yourself |
 | Skill `oil-ui` | Three directions when the user has no references | Draw three directions yourself, same rules |
 | Skill `impeccable` | Critique before each round; audit and polish at code | Self-review against the brief and the taste rules |
@@ -132,6 +133,39 @@ Check once at the start of a page and say in one line what's missing. Never bloc
 
 Say in one line which rule lost when it matters.
 
+### Installing missing skills
+
+A skill counts as installed when it shows in your available-skills list, or its folder exists in
+`~/.claude/skills/`, `.claude/skills/` (Claude Code), `~/.codex/skills/` or `~/.agents/skills/` (Codex).
+
+If any of the skills below are missing, ask once, before stage 0, with one question: list the missing ones and offer
+**Install all**, **Pick which**, or **Skip**. Installing runs third-party code from GitHub, so never install without a
+yes in this session.
+
+| Skill | Source |
+|---|---|
+| `design-taste-frontend` | `leonxlnx/taste-skill@design-taste-frontend` |
+| `frontend-design` | `anthropics/skills@frontend-design` |
+| `emil-design-eng` | `emilkowalski/skills@emil-design-eng` |
+| `gsap-core` | `greensock/gsap-skills@gsap-core` |
+| `ui-ux-pro-max` | `nextlevelbuilder/ui-ux-pro-max-skill@ui-ux-pro-max` |
+| `oil-ui` | `oil-oil/oil-ui@oil-ui` |
+| `impeccable` | `pbakaus/impeccable@impeccable` |
+| `review-animations`, `animation-vocabulary`, `choreograph`, `break-ui`, `pick-ui-library`, `learn-taste` | `emilkowalski/skills@<name>` |
+
+On a yes, install each chosen one globally, without prompts, for the agent you are running in:
+
+```bash
+npx -y skills add <source> -g -y -a claude-code   # in Codex: -a codex
+```
+
+Run them one at a time and report one line at the end: what installed and what failed (with the error). A failure
+never blocks the page; carry on without that skill. Skills installed mid-session may not load until the next session,
+so if a new one isn't in your skill list yet, work without it for now and say it will be there next time.
+
+On **Skip**, add `skills_offer: skipped` to `STATUS.md` (when you first write it, if it doesn't exist yet) and don't
+ask again for this page.
+
 ## Running in Codex
 
 The same skill works in Codex (invoke it as `$frontend-design-demon`). Codex has no Claude-only tools, so:
@@ -144,6 +178,7 @@ The same skill works in Codex (invoke it as `$frontend-design-demon`). Codex has
 - **Browser work:** wherever a step says Claude in Chrome, use the Playwright or browser-use MCP. Mobbin and Pinterest
   need a signed-in browser, so put them in `skipped.json` if neither is signed in.
 - **Checkpoints and approvals** work exactly as above: stop and wait for the user's words.
+- **Missing skills:** offer them the same way, installing with `-a codex`.
 
 ## Never
 

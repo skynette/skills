@@ -34,7 +34,7 @@ npx skills add skynette/skills@frontend-design-demon
 
 Then run `/frontend-design-demon` in your project folder.
 
-**Works best with** (optional; it falls back without them):
+**Works best with** (optional; it falls back without them). On first run the skill lists the ones you're missing and offers to install them for you, or you can add them yourself:
 
 ```bash
 npx skills add leonxlnx/taste-skill@design-taste-frontend
